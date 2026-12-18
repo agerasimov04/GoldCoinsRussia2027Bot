@@ -77,4 +77,23 @@ def main():
             encoding="utf-8"
         ) as f:
             found = json.load(f)
-   
+       else:
+        found = []
+
+    for site in SITES:
+        if check_site(site) and site not in found:
+            send_message(
+                "🪙 Найдено упоминание монеты!\n"
+                "Ушастая сова, 100 рублей, 2027\n"
+                f"Сайт: {site}"
+            )
+            found.append(site)
+
+    with open(STATE_FILE, "w", encoding="utf-8") as f:
+        json.dump(found, f, ensure_ascii=False, indent=2)
+
+
+if __name__ == "__main__":
+    send_message("✅ Артём, бот работает! 🪙")
+    main()
+
