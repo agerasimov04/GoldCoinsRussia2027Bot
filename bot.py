@@ -25,16 +25,14 @@ STATE_FILE = "found.json"
 def send_message(text):
     url = f"https://api.telegram.org/bot{TOKEN}/sendMessage"
 
-    response = requests.post(
+    requests.post(
         url,
         json={
             "chat_id": CHAT_ID,
             "text": text
         },
         timeout=20
-    )
-
-    response.raise_for_status()
+    ).raise_for_status()
 
 
 def check_site(url):
@@ -72,28 +70,38 @@ def check_site(url):
 def main():
 
     if os.path.exists(STATE_FILE):
-        with open(
-            STATE_FILE,
-            encoding="utf-8"
-        ) as f:
+        with open(STATE_FILE, encoding="utf-8") as f:
             found = json.load(f)
-       else:
+    else:
         found = []
 
     for site in SITES:
+
         if check_site(site) and site not in found:
+
             send_message(
-                "🪙 Найдено упоминание монеты!\n"
-                "Ушастая сова, 100 рублей, 2027\n"
-                f"Сайт: {site}"
+                "🪙 Найдено упоминание монеты!\n\n"
+                "Ушастая сова\n"
+                "Золото, 100 рублей, 2027\n\n"
+                f"Сайт: {site}\n\n"
+                "Проверь наличие и цену."
             )
+
             found.append(site)
 
-    with open(STATE_FILE, "w", encoding="utf-8") as f:
-        json.dump(found, f, ensure_ascii=False, indent=2)
+    with open(
+        STATE_FILE,
+        "w",
+        encoding="utf-8"
+    ) as f:
+        json.dump(
+            found,
+            f,
+            ensure_ascii=False,
+            indent=2
+        )
 
 
 if __name__ == "__main__":
     send_message("✅ Артём, бот работает! 🪙")
     main()
-
